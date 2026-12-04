@@ -8,4 +8,4 @@ Static pages served by GitHub Pages at https://playfortloom.github.io/.
 - `/data-deletion/` — data deletion instructions
 - `/callback/` — sign-in redirect page for Fortloom Publisher; it only shows the returned code and sends nothing
 
-Every page is in English and Turkish. No cookies, analytics or external scripts.
+Pages are in English. No cookies, analytics or external scripts.
