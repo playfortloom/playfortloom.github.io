@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Sign-in code · Fortloom Publisher</title>
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="brand" href="../"><img src="../assets/fortloom-512.png" alt=""><span>Fortloom</span></a>
+  </div>
+
+  <h1>Fortloom Publisher</h1>
+
+  <div id="with-code" hidden>
+    <p lang="en">Copy this code and paste it into Fortloom Publisher. It expires in a few minutes. This page does not send it anywhere.</p>
+    <p lang="tr">Bu kodu kopyalayıp Fortloom Publisher'a yapıştır. Birkaç dakika içinde geçersiz olur. Bu sayfa kodu hiçbir yere göndermez.</p>
+    <textarea id="code" class="code-box" readonly></textarea>
+    <button id="copy" type="button">Copy · Kopyala</button>
+    <p id="copied" hidden>Copied · Kopyalandı</p>
+  </div>
+
+  <div id="with-error" hidden>
+    <p lang="en">Sign-in did not finish. The platform returned:</p>
+    <p lang="tr">Giriş tamamlanmadı. Platformun yanıtı:</p>
+    <textarea id="error" class="code-box" readonly></textarea>
+  </div>
+
+  <div id="empty">
+    <p lang="en">This page is used only by Fortloom Publisher during sign-in.</p>
+    <p lang="tr">Bu sayfa yalnız Fortloom Publisher'ın giriş adımında kullanılır.</p>
+  </div>
+</main>
+<footer>
+  <a href="../privacy/">Privacy Policy · Gizlilik Politikası</a>
+</footer>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    var get = function (name) { return params.get(name) || hash.get(name); };
+    var code = get("code") || get("auth_code");
+    var state = get("state");
+    var error = get("error") || get("error_code");
+    var detail = get("error_description") || get("error_message") || get("error_reason");
+
+    if (code) {
+      document.getElementById("code").value = state ? code + "\nstate: " + state : code;
+      document.getElementById("with-code").hidden = false;
+      document.getElementById("empty").hidden = true;
+    } else if (error) {
+      document.getElementById("error").value = detail ? error + ": " + detail : error;
+      document.getElementById("with-error").hidden = false;
+      document.getElementById("empty").hidden = true;
+    }
+
+    // Remove the code from the address bar and browser history once it is shown.
+    if (window.location.search || window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+
+    document.getElementById("copy").addEventListener("click", function () {
+      var box = document.getElementById("code");
+      var text = box.value.split("\n")[0];
+      var done = function () { document.getElementById("copied").hidden = false; };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { box.select(); document.execCommand("copy"); done(); });
+      } else {
+        box.select();
+        document.execCommand("copy");
+        done();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
